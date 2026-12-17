@@ -1,21 +1,31 @@
 import { useEffect, useRef } from 'react'
-import { Link, Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation, useMatch, useNavigationType } from 'react-router-dom'
 import { MotionConfig } from 'motion/react'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollControls from './components/ScrollControls'
 import WelcomeIntro from './components/WelcomeIntro'
+import { aboutMetadata, aboutPath, siteMetadata } from './data/team'
 import usePageScroll from './hooks/usePageScroll'
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference'
 
 export default function App() {
   const { pathname, hash, key } = useLocation()
   const navigationType = useNavigationType()
+  const isAbout = Boolean(useMatch(aboutPath))
   const previousPathname = useRef(pathname)
   const mainRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotionPreference()
   const { scrolled, navbarHidden, showBackToTop, progress } = usePageScroll()
+
+  useEffect(() => {
+    const { title, description } = isAbout ? aboutMetadata : siteMetadata
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+  }, [isAbout])
 
   useEffect(() => {
     const changedPage = previousPathname.current !== pathname
@@ -51,7 +61,7 @@ export default function App() {
           </div>
         </main>
 
-        <Footer />
+        <Footer showInvitation={!isAbout} />
 
         <ScrollControls progress={progress} showBackToTop={showBackToTop} onBackToTop={backToTop} />
         <WelcomeIntro />

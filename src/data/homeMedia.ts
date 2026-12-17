@@ -44,5 +44,3 @@ export const showreelMedia: ShowreelMedia = {
   poster: portfolioPhotos.boxers,
   objectPosition: 'center 45%',
 }
-
-export const aboutMedia: { portrait?: PortfolioPhoto } = {}

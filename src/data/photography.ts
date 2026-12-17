@@ -1,3 +1,5 @@
+import type { TeamMemberId } from './team'
+
 export const photographyCategories = {
   portrait: 'Retratos',
   nature: 'Naturaleza',
@@ -30,6 +32,7 @@ interface PhotoAsset {
 
 export interface Photograph extends PhotoAsset {
   id: number
+  authorId?: TeamMemberId
   slug?: string
   duplicateOf?: number
   title?: string

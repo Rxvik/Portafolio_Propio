@@ -4,7 +4,7 @@ import HeroCarousel from '../components/HeroCarousel'
 import Showreel from '../components/Showreel'
 import VisualArchive from '../components/VisualArchive'
 import { featuredWorks } from '../data/featuredWorks'
-import { aboutMedia, archiveMedia, showreelMedia } from '../data/homeMedia'
+import { archiveMedia, showreelMedia } from '../data/homeMedia'
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
       <VisualArchive {...archiveMedia} />
       <FeaturedWorks works={featuredWorks} />
       <Showreel media={showreelMedia} />
-      <AboutPreview {...aboutMedia} />
+      <AboutPreview />
     </>
   )
 }

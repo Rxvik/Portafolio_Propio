@@ -1,32 +1,35 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import { aboutPath, teamLinks } from '../data/team'
 
-export default function Footer() {
+export default function Footer({ showInvitation = true }: { showInvitation?: boolean }) {
   return (
     <footer className="border-t border-border bg-background pt-16 pb-20">
       <div className="site-container">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
 
-          <div>
-            <p className="mb-5 font-mono text-xs uppercase tracking-widest text-muted">
-              ¿Creamos algo juntos?
-            </p>
+          {showInvitation && (
+            <div>
+              <p className="mb-5 font-mono text-xs uppercase tracking-widest text-muted">
+                ¿Creamos algo juntos?
+              </p>
 
-            <Link
-              to="/contacto"
-              className="group inline-flex items-center gap-4 font-heading text-5xl tracking-tight transition-colors hover:text-muted md:text-7xl"
-            >
-              Hablemos.
+              <Link
+                to="/contacto"
+                className="group inline-flex items-center gap-4 font-heading text-5xl tracking-tight transition-colors hover:text-muted md:text-7xl"
+              >
+                Hablemos.
 
-              <ArrowUpRight
-                size={40}
-                className="link-arrow"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+                <ArrowUpRight
+                  size={40}
+                  className="link-arrow"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          )}
 
-          <div className="flex flex-col gap-3 text-sm text-muted">
+          <div className="flex flex-col gap-3 text-sm text-muted md:ml-auto">
             <Link to="/fotografia" className="hover:text-white">
               Fotografía
             </Link>
@@ -35,18 +38,16 @@ export default function Footer() {
               Video
             </Link>
 
-            <Link to="/sobre-mi" className="hover:text-white">
-              Sobre mí
+            <Link to={aboutPath} className="hover:text-white">
+              Sobre nosotros
             </Link>
 
-            <a
-              href="https://github.com/Rxvik"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white"
-            >
-              GitHub ↗
-            </a>
+            {teamLinks.map(link => (
+              <a key={link.href} href={link.href} className="group inline-flex items-center gap-2 hover:text-white">
+                {link.label}
+                <ArrowUpRight size={15} className="link-arrow" aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
 
@@ -66,7 +67,7 @@ export default function Footer() {
           </span>
 
           <span>
-            Diseñado y desarrollado por Ruvik MEDIA
+            Diseñado y desarrollado por RUVIK MEDIA
           </span>
         </div>
       </div>

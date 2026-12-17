@@ -1,4 +1,5 @@
 import { getFeaturedPhotographs, getPhotographById, photographyCategories, type Photograph, type PhotoExif } from './photography'
+import { teamMembers } from './team'
 
 export interface PortfolioPhoto {
   id: number
@@ -8,6 +9,7 @@ export interface PortfolioPhoto {
   height: number
   title?: string
   category?: string
+  author?: string
   description?: string
   date?: string
   location?: string
@@ -27,6 +29,7 @@ export function toPortfolioPhoto(photo: Photograph): PortfolioPhoto {
     height: asset.height,
     title: photo.title,
     category: photographyCategories[photo.category],
+    author: photo.authorId ? teamMembers.find(member => member.id === photo.authorId)?.name : undefined,
     description: photo.description,
     date: photo.date,
     location: photo.location,

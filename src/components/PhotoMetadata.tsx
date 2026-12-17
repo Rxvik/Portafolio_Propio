@@ -12,8 +12,9 @@ function formatDate(value?: string) {
 }
 
 export default function PhotoMetadata({ photo }: { photo: PortfolioPhoto }) {
-  const { title, category, description, date, location, album, exif } = photo
+  const { title, category, description, author, date, location, album, exif } = photo
   const fields = [
+    ['Autoría', author],
     ['Fecha', formatDate(date)],
     ['Ubicación', location],
     ['Álbum', album],

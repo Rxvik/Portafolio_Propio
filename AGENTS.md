@@ -1,5 +1,12 @@
 # RUVIK MEDIA
 
+## Identidad del equipo
+
+- RUVIK MEDIA es el portafolio compartido de Rainnier Vera y Adán Martínez, dedicado a la fotografía y la producción audiovisual. Usa lenguaje colectivo en las secciones de marca. La contribución tecnológica forma parte del perfil de Rainnier.
+- La ruta pública del equipo es `/sobre-nosotros`. `/sobre-mi` redirige a ella para mantener los enlaces anteriores.
+- Edita los perfiles en [src/data/team.ts](src/data/team.ts). Guarda los retratos identificados en `public/images/about/`, por ejemplo `rainnier.webp` y `adan.webp`. Configura `portrait` con `src`, `width`, `height` y `alt`. Si ya existe una versión web, puedes indicar su ruta y dimensiones en `portrait.preview`.
+- Agrega solo enlaces confirmados con `label` y `href` en `teamLinks` para el footer o en `links` dentro del perfil correspondiente.
+
 ## Organización de fotografías
 
 - Guarda las nuevas fotos en `public/images/gallery/<categoría>/`, con nombres como `portrait-015.webp`. Usa rutas públicas como `/images/gallery/portrait/portrait-015.webp` en los datos.
@@ -25,6 +32,7 @@
 ## Metadatos y verificación
 
 - Registra `title`, `description`, `date`, `location` y `album` cuando tengas los datos. Usa `AAAA-MM-DD` para `date`. Para los EXIF, consulta el archivo original y agrega solo los campos presentes en `exif`.
+- Para acreditar una autoría confirmada, agrega `authorId: 'rainnier'` o `authorId: 'adan'` a la ficha de `photography.ts`. El visor muestra el nombre del integrante en Información.
 - `camera` y `lens` son texto. `iso` es un número. `aperture` es el número f, por ejemplo `3.2`. `shutterSpeed` es una cadena en segundos, por ejemplo `'1/30'`. `focalLength` es un número en milímetros.
-- Ejecuta `node scripts/audit-photography.mjs` con una versión de Node que importe TypeScript directamente. El script lee los WebP de `public/images/` y muestra dimensiones, peso, archivos sin registrar y duplicados exactos. También compara las dimensiones con el catálogo y detecta rutas registradas que faltan. El catálogo y los archivos se editan de forma manual.
+- Ejecuta `node scripts/audit-photography.mjs` con una versión de Node que importe TypeScript directamente. El script lee los WebP de `public/images/` y muestra dimensiones, peso, archivos sin registrar y duplicados exactos. Compara las dimensiones con el catálogo y los retratos del equipo, y detecta rutas registradas que faltan. Los datos y los archivos se editan de forma manual.
 - Después de agregar registros, ejecuta `npm run build` y `npm run lint`.

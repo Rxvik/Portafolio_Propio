@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getPhotographs } from '../src/data/photography.ts'
+import { teamMembers } from '../src/data/team.ts'
 
 const publicDirectory = fileURLToPath(new URL('../public/', import.meta.url))
 const included = path => path.startsWith('/images/') && path.toLowerCase().endsWith('.webp')
@@ -32,6 +33,10 @@ const assets = new Map()
 for (const photo of getPhotographs()) {
   if (included(photo.image)) assets.set(photo.image, photo)
   if (photo.preview && included(photo.preview.image)) assets.set(photo.preview.image, photo.preview)
+}
+for (const { portrait } of teamMembers) {
+  if (portrait && included(portrait.src)) assets.set(portrait.src, portrait)
+  if (portrait?.preview && included(portrait.preview.src)) assets.set(portrait.preview.src, portrait.preview)
 }
 
 const items = await readdir(join(publicDirectory, 'images'), { recursive: true, withFileTypes: true })

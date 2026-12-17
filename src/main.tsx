@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom'
 
 import '@fontsource-variable/space-grotesk'
 import '@fontsource-variable/inter'
@@ -8,6 +8,8 @@ import '@fontsource/ibm-plex-mono/400.css'
 
 import './index.css'
 import App from './App.tsx'
+import { aboutPath } from './data/team'
+import AboutPage from './pages/AboutPage'
 import Home from './pages/Home'
 import PhotographyPage from './pages/PhotographyPage'
 import SectionPage from './pages/SectionPage'
@@ -16,6 +18,11 @@ import SectionPage from './pages/SectionPage'
 if (!window.history.state?.key) {
   const key = Math.random().toString(36).slice(2)
   window.history.replaceState({ ...window.history.state, key }, '')
+}
+
+function LegacyAboutRedirect() {
+  const { search, hash } = useLocation()
+  return <Navigate to={{ pathname: aboutPath, search, hash }} replace />
 }
 
 const router = createBrowserRouter([
@@ -36,12 +43,12 @@ const router = createBrowserRouter([
         />,
       },
       {
+        path: aboutPath,
+        Component: AboutPage,
+      },
+      {
         path: 'sobre-mi',
-        element: <SectionPage
-          number="03"
-          title="Sobre mí."
-          description="Fotografía, creatividad y tecnología desde una perspectiva personal."
-        />,
+        Component: LegacyAboutRedirect,
       },
       {
         path: 'contacto',

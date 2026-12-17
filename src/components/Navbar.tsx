@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { aboutPath } from '../data/team'
 
 const links = [
   { name: 'Inicio', path: '/' },
   { name: 'Fotografía', path: '/fotografia' },
   { name: 'Video', path: '/video' },
-  { name: 'Sobre mí', path: '/sobre-mi' },
+  { name: 'Sobre nosotros', path: aboutPath },
   { name: 'Contacto', path: '/contacto' },
 ]
 
@@ -67,13 +68,13 @@ export default function Navbar({ hidden, scrolled }: NavbarProps) {
           RUVIK MEDIA
         </Link>
 
-        <div className="hidden items-center gap-5 md:flex lg:gap-9">
+        <div className="hidden items-center gap-2 md:flex min-[800px]:gap-4 lg:gap-9">
           {links.map(link => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.path === '/'}
-              className="nav-route relative py-2 text-xs uppercase tracking-widest text-white/65 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white hover:text-white aria-[current=page]:text-white"
+              className="nav-route relative py-2 text-xs whitespace-nowrap uppercase tracking-widest text-white/65 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white hover:text-white aria-[current=page]:text-white"
             >
               {link.name}
             </NavLink>
