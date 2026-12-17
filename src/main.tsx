@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/400.css'
 import './index.css'
 import App from './App.tsx'
 import Home from './pages/Home'
+import PhotographyPage from './pages/PhotographyPage'
 import SectionPage from './pages/SectionPage'
 
 // Give direct visits distinct scroll positions, including visits to anchored URLs.
@@ -24,11 +25,7 @@ const router = createBrowserRouter([
       { index: true, Component: Home },
       {
         path: 'fotografia',
-        element: <SectionPage
-          number="01"
-          title="Fotografía."
-          description="Retratos, naturaleza, productos y distintas formas de observar el mundo."
-        />,
+        Component: PhotographyPage,
       },
       {
         path: 'video',

@@ -18,6 +18,15 @@
   margin-inline: auto;
 }
 
+@utility editorial-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6.8vw, 7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+
 :root {
   --site-gutter: 1.5rem;
   --header-height: 5.5rem;
@@ -80,7 +89,7 @@ body {
   transition-property: background-color, border-color;
 }
 
-html:has(.mobile-menu[open]) {
+html:has(.mobile-menu[open], .photo-lightbox[open]) {
   overflow: hidden;
 }
 
