@@ -3,8 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background px-6 pt-16 pb-8 md:px-14 lg:px-20">
-      <div className="mx-auto max-w-400">
+    <footer className="border-t border-border bg-background pt-16 pb-20">
+      <div className="site-container">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
 
           <div>
@@ -20,7 +20,8 @@ export default function Footer() {
 
               <ArrowUpRight
                 size={40}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="link-arrow"
+                aria-hidden="true"
               />
             </Link>
           </div>
@@ -49,8 +50,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-border pt-8">
-          <p className="font-heading text-[clamp(4rem,18vw,16rem)] leading-none font-bold tracking-[0.05em] text-white">
+        <div className="@container mt-16 border-t border-border pt-8">
+          <p className="whitespace-nowrap font-heading text-[clamp(2rem,15cqi,16rem)] leading-none font-bold tracking-[0.015em] text-white">
             RUVIK MEDIA
           </p>
         </div>

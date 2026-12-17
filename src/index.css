@@ -13,7 +13,14 @@
   --font-mono: "IBM Plex Mono", monospace;
 }
 
+@utility site-container {
+  width: min(calc(100% - 2 * var(--site-gutter)), 100rem);
+  margin-inline: auto;
+}
+
 :root {
+  --site-gutter: 1.5rem;
+  --header-height: 5.5rem;
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,10 +28,26 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (min-width: 48rem) {
+  :root {
+    --site-gutter: 3.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --site-gutter: 5rem;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   scrollbar-width: thin;
   scrollbar-color: #404040 #080808;
+}
+
+html:has([data-smooth-anchor='true']) {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -37,6 +60,160 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+.site-header {
+  transition: transform 240ms ease, background-color 240ms ease, border-color 240ms ease;
+}
+
+.site-header[data-scrolled='true'] {
+  background-color: rgb(8 8 8 / 94%);
+  border-color: var(--color-border);
+  backdrop-filter: blur(12px);
+}
+
+.site-header[data-hidden='true']:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+.site-header:has(:focus-visible) {
+  transition-property: background-color, border-color;
+}
+
+html:has(.mobile-menu[open]) {
+  overflow: hidden;
+}
+
+.mobile-menu[open] {
+  animation: menu-enter 220ms ease-out;
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.welcome-intro {
+  animation: welcome-exit 880ms ease-in-out both;
+}
+
+#root:has(:focus-visible) .welcome-intro {
+  visibility: hidden;
+}
+
+.welcome-wordmark {
+  animation: welcome-wordmark 400ms ease-out both;
+}
+
+@keyframes welcome-exit {
+  0%, 45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes welcome-wordmark {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.route-enter {
+  --route-offset: 6px;
+  animation: route-enter 320ms ease-out;
+}
+
+.route-enter[data-anchored='true'] {
+  --route-offset: 0px;
+}
+
+@keyframes route-enter {
+  from { opacity: 0.45; translate: 0 var(--route-offset); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.heading-line {
+  animation: heading-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms) both;
+}
+
+#root:has(.welcome-intro):not(:has(:focus-visible)) .heading-line {
+  animation-delay: calc(320ms + var(--line-delay, 0ms));
+}
+
+@keyframes heading-enter {
+  from { opacity: 0; translate: 0 0.18em; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.nav-route::after {
+  opacity: 0;
+  transition: opacity 200ms ease, scale 200ms ease;
+}
+
+.nav-route[aria-current='page']::after,
+.nav-route:focus-visible::after {
+  opacity: 1;
+}
+
+.link-arrow {
+  transition: translate 200ms ease;
+}
+
+.link-arrow[data-direction='left'] {
+  --arrow-x: -0.25rem;
+  --arrow-y: 0px;
+}
+
+.link-arrow[data-direction='down'] {
+  --arrow-x: 0px;
+  --arrow-y: 0.25rem;
+}
+
+.link-arrow[data-direction='up'] {
+  --arrow-x: 0px;
+  --arrow-y: -0.15rem;
+}
+
+.link-arrow[data-direction='right'] {
+  --arrow-x: 0.25rem;
+  --arrow-y: 0px;
+}
+
+.press-feedback {
+  transition: scale 150ms ease, color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .nav-route:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-route::after {
+    scale: 0 1;
+    transform-origin: left;
+  }
+
+  .nav-route[aria-current='page']::after,
+  .nav-route:focus-visible::after {
+    scale: 1 1;
+  }
+
+  .group:focus-visible .link-arrow {
+    translate: var(--arrow-x, 0.25rem) var(--arrow-y, -0.25rem);
+  }
+
+  .press-feedback:active {
+    scale: 0.96;
+  }
+
+  @media (hover: hover) {
+    .nav-route:hover::after {
+      scale: 1 1;
+    }
+
+    .group:hover .link-arrow {
+      translate: var(--arrow-x, 0.25rem) var(--arrow-y, -0.25rem);
+    }
+  }
 }
 
 h1, h2, h3, h4 {
@@ -77,8 +254,17 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has([data-smooth-anchor='true']) {
     scroll-behavior: auto;
+  }
+
+  .welcome-intro {
+    visibility: hidden;
+  }
+
+  .route-enter,
+  .heading-line {
+    animation: none;
   }
 
   *, *::before, *::after {

@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
 
 const links = [
   { name: 'Inicio', path: '/' },
@@ -11,34 +10,70 @@ const links = [
   { name: 'Contacto', path: '/contacto' },
 ]
 
-export default function Navbar() {
+const navRow = 'site-container flex min-h-[var(--header-height)] items-center justify-between gap-4'
+const brand = 'whitespace-nowrap font-heading text-xl font-bold tracking-[0.2em] text-white sm:text-2xl sm:tracking-[0.25em]'
+const menuButton = 'press-feedback grid size-11 shrink-0 place-items-center text-white'
+
+interface NavbarProps {
+  hidden: boolean
+  scrolled: boolean
+}
+
+export default function Navbar({ hidden, scrolled }: NavbarProps) {
+  const { key } = useLocation()
+  const brandRef = useRef<HTMLAnchorElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    dialogRef.current?.close()
+  }, [key])
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)')
+
+    function closeOnDesktop(event: MediaQueryListEvent) {
+      const dialog = dialogRef.current
+      if (!event.matches || !dialog?.open) return
+
+      dialog.close()
+      brandRef.current?.focus({ preventScroll: true })
+    }
+
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  function openMenu(event: MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus({ preventScroll: true })
+    dialogRef.current?.showModal()
+    closeButtonRef.current?.focus()
+    setOpen(true)
+  }
+
+  function closeMenu() {
+    dialogRef.current?.close()
+  }
+
   return (
-    <header className="absolute top-0 left-0 z-50 w-full">
-      <nav
-        aria-label="Navegación principal"
-        className="relative z-10 mx-auto flex max-w-480 items-center justify-between px-6 py-7 md:px-14"
-      >
-        <Link
-          to="/"
-          onClick={() => setOpen(false)}
-          className="font-heading text-2xl font-bold tracking-[0.25em] text-white"
-        >
+    <header
+      className="site-header fixed inset-x-0 top-0 z-50 border-b border-transparent"
+      data-hidden={hidden && !open}
+      data-scrolled={scrolled}
+    >
+      <nav aria-label="Navegación principal" className={navRow}>
+        <Link to="/" ref={brandRef} className={brand}>
           RUVIK MEDIA
         </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-9">
           {links.map(link => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.path === '/'}
-              className={({ isActive }) =>
-                `relative text-xs uppercase tracking-widest transition-colors duration-300 hover:text-white ${
-                  isActive ? 'text-white' : 'text-white/65'
-                }`
-              }
+              className="nav-route relative py-2 text-xs uppercase tracking-widest text-white/65 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white hover:text-white aria-[current=page]:text-white"
             >
               {link.name}
             </NavLink>
@@ -47,54 +82,55 @@ export default function Navbar() {
 
         <button
           type="button"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          onClick={openMenu}
+          aria-label="Abrir menú"
+          aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          className="text-white md:hidden"
+          className={`${menuButton} md:hidden`}
         >
-          {open ? <X size={28} /> : <Menu size={28} />}
+          <Menu size={28} aria-hidden="true" />
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25 }}
-            className="absolute inset-x-0 top-0 bg-background px-8 pt-28 pb-12 md:hidden"
+      <dialog
+        id="mobile-navigation"
+        ref={dialogRef}
+        onClose={event => setOpen(event.currentTarget.open)}
+        aria-label="Menú principal"
+        className="mobile-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-background text-primary backdrop:bg-background md:hidden"
+      >
+        <div className={navRow}>
+          <Link to="/" onClick={closeMenu} className={brand}>
+            RUVIK MEDIA
+          </Link>
+
+          <button
+            type="button"
+            ref={closeButtonRef}
+            onClick={closeMenu}
+            aria-label="Cerrar menú"
+            className={menuButton}
           >
-            <div className="flex flex-col gap-7">
-              {links.map((link, index) => (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  end={link.path === '/'}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-5 font-heading text-3xl ${
-                      isActive ? 'text-white' : 'text-muted'
-                    }`
-                  }
-                >
-                  <span className="font-mono text-xs text-muted">
-                    0{index + 1}
-                  </span>
+            <X size={28} aria-hidden="true" />
+          </button>
+        </div>
 
-                  {link.name}
-                </NavLink>
-              ))}
-            </div>
-
-            <p className="mt-12 border-t border-border pt-6 font-mono text-xs tracking-widest text-muted">
-              RUVIK MEDIA — PORTAFOLIO 
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <nav aria-label="Navegación móvil" className="site-container flex flex-col gap-2 border-t border-border pt-8 pb-12">
+          {links.map(link => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.path === '/'}
+              onClick={closeMenu}
+              className="group flex min-h-12 items-center gap-4 py-2 font-heading text-3xl text-muted transition-colors hover:text-white sm:text-4xl aria-[current=page]:text-white"
+            >
+              <span aria-hidden="true" className="h-px w-4 shrink-0 bg-white opacity-0 group-aria-[current=page]:opacity-100" />
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
+      </dialog>
     </header>
   )
 }

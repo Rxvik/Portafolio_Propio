@@ -7,6 +7,10 @@ export interface HeroSlide {
   position: string
 }
 
+export function getHeroPreview(image: string) {
+  return image.replace('/images/hero/', '/images/hero/web/')
+}
+
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
@@ -38,6 +42,22 @@ export const heroSlides: HeroSlide[] = [
     category: 'Productos',
     title: 'El valor de los detalles',
     alt: 'Fotografía de producto',
+    position: 'center',
+  },
+  {
+    id: 5,
+    image: '/images/hero/street2.webp',
+    category: 'Street Photography',
+    title: 'Vida en las calles',
+    alt: 'Fotografía urbana',
+    position: 'center',
+  },
+  {
+    id: 6,
+    image: '/images/hero/street3.webp',
+    category: 'Street Photography',
+    title: 'Vida en las calles',
+    alt: 'Fotografía urbana',
     position: 'center',
   },
 ]
