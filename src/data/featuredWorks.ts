@@ -1,4 +1,4 @@
-import { getFeaturedPhotographs, getPhotographById, photographyCategories, type Photograph } from './photography'
+import { getFeaturedPhotographs, getPhotographById, photographyCategories, type Photograph, type PhotoExif } from './photography'
 
 export interface PortfolioPhoto {
   id: number
@@ -8,6 +8,12 @@ export interface PortfolioPhoto {
   height: number
   title?: string
   category?: string
+  description?: string
+  date?: string
+  location?: string
+  album?: string
+  exif?: PhotoExif
+  original?: { src: string; width: number; height: number }
 }
 
 export function toPortfolioPhoto(photo: Photograph): PortfolioPhoto {
@@ -21,6 +27,12 @@ export function toPortfolioPhoto(photo: Photograph): PortfolioPhoto {
     height: asset.height,
     title: photo.title,
     category: photographyCategories[photo.category],
+    description: photo.description,
+    date: photo.date,
+    location: photo.location,
+    album: photo.album,
+    exif: photo.exif,
+    original: photo.preview ? { src: photo.image, width: photo.width, height: photo.height } : undefined,
   }
 }
 

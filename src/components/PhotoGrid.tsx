@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Maximize2 } from 'lucide-react'
 import type { PortfolioPhoto } from '../data/featuredWorks'
+import PhotoCard from './PhotoCard'
 import PhotoLightbox from './PhotoLightbox'
-import PortfolioImage from './PortfolioImage'
 import Reveal from './Reveal'
 
 const placements = [
@@ -33,33 +32,7 @@ export default function PhotoGrid({ photos, editorial }: PhotoGridProps) {
             delay={editorial ? (index % 2) * 0.07 : 0}
             className={`min-w-0 ${editorial ? placements[index % placements.length] : ''}`}
           >
-            <figure>
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                aria-label={`Ampliar ${photo.title || photo.alt}`}
-                className="group relative block w-full overflow-hidden bg-surface"
-                onClick={event => {
-                  event.currentTarget.focus({ preventScroll: true })
-                  setSelectedIndex(index)
-                }}
-              >
-                <PortfolioImage
-                  photo={photo}
-                  className="h-auto w-full transition-transform duration-500 motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-visible:scale-[1.02]"
-                />
-                <span className="pointer-events-none absolute bottom-3 left-3 grid size-9 place-items-center border border-white/30 bg-background/90 text-white transition-colors group-hover:bg-white group-hover:text-background group-focus-visible:bg-white group-focus-visible:text-background">
-                  <Maximize2 size={16} aria-hidden="true" />
-                </span>
-              </button>
-
-              {(photo.title || photo.category) && (
-                <figcaption className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-border pt-3">
-                  {photo.title && <p className="font-heading text-xl leading-tight tracking-tight md:text-2xl">{photo.title}</p>}
-                  {photo.category && <p className="font-mono text-xs text-muted">{photo.category}</p>}
-                </figcaption>
-              )}
-            </figure>
+            <PhotoCard photo={photo} onOpen={() => setSelectedIndex(index)} />
           </Reveal>
         ))}
       </div>

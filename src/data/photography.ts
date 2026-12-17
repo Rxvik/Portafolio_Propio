@@ -30,6 +30,8 @@ interface PhotoAsset {
 
 export interface Photograph extends PhotoAsset {
   id: number
+  slug?: string
+  duplicateOf?: number
   title?: string
   alt: string
   description?: string
@@ -313,6 +315,7 @@ const entries: readonly Omit<Photograph, 'orientation'>[] = [
   },
   {
     id: 21,
+    duplicateOf: 3,
     image: '/images/gallery/architecture/architecture-001.webp',
     alt: 'Teléfono público fotografiado en blanco y negro',
     category: 'architecture',

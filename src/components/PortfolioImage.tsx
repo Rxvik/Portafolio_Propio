@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { PortfolioPhoto } from '../data/featuredWorks'
 
 interface PortfolioImageProps {
@@ -9,6 +10,22 @@ interface PortfolioImageProps {
 }
 
 export default function PortfolioImage({ photo, className, decorative, objectPosition, loading = 'lazy' }: PortfolioImageProps) {
+  const [failedSource, setFailedSource] = useState<string | null>(null)
+
+  if (failedSource === photo.src) {
+    return (
+      <div
+        role={decorative ? undefined : 'img'}
+        aria-hidden={decorative || undefined}
+        aria-label={decorative ? undefined : `Imagen no disponible. ${photo.alt}`}
+        className={`grid place-items-center bg-surface px-3 text-center text-xs text-muted ${className ?? ''}`}
+        style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+      >
+        Imagen no disponible
+      </div>
+    )
+  }
+
   return (
     <img
       src={photo.src}
@@ -17,6 +34,8 @@ export default function PortfolioImage({ photo, className, decorative, objectPos
       height={photo.height}
       loading={loading}
       decoding="async"
+      draggable={false}
+      onError={() => setFailedSource(photo.src)}
       className={className}
       style={objectPosition ? { objectPosition } : undefined}
     />
